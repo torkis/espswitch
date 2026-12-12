@@ -1,0 +1,24 @@
+designator,qty,value,package,chained,note_en,note_hu
+C1,1,220 µF / 35 V,"Radial THT, 3.5 mm pitch, Ø8.5 mm",no,Input bulk capacitor,Bemeneti puffer
+C2,1,10 µF,0805,no,VCC (3.3 V) filtering,VCC (3.3V) szűrés
+C3,1,100 nF,0805,no,VCC decoupling,VCC hidegítés
+"C5, C6",2,100 nF,0805,yes,"Decoupling: ULN2803 (C5), 74HC595 (C6)","Hidegítés: ULN2803 (C5), 74HC595 (C6)"
+C4,1,100 nF,0805,no,"EN reset delay, with R1","EN reset késleltetés, R1-gyel"
+D1,1,SMAJ24A,SMA,no,"Input TVS, unipolar: overvoltage and reverse polarity protection","Bemeneti TVS, unipoláris: túlfeszültség és fordított polaritás elleni védelem"
+J1,1,Pin header 1×2,2.54 mm,no,RST: short to reset the ESP,RST: rövidzárral reseteli az ESP-t
+J2,1,Pin header 1×2,2.54 mm,no,BOOT: short at power-up for serial download,BOOT: bekapcsoláskor rövidre zárva soros feltöltés mód
+J3,1,Pin header 1×4,2.54 mm,no,"UART for the first upload: 1 GND, 2 RXD, 3 TXD, 4 VCC","UART az első feltöltéshez: 1 GND, 2 RXD, 3 TXD, 4 VCC"
+J4,1,"TE 5103310-1 (AMP latch, 10-pin)","2×5, 2.54 mm",yes,Chaining input (10-wire ribbon cable),Láncolás bemenet (10 eres szalagkábel)
+J5,1,"TE 5103310-1 (AMP latch, 10-pin)","2×5, 2.54 mm",no,Chaining output to the next module,Láncolás kimenet a következő modul felé
+K1-K8,8,Omron G5NB-1A-E-DC24,THT,yes,"Relays, coil from VIN: coil voltage must match VIN (DC24 for the recommended 24 V, DC12 for 12 V, DC5 for 5 V)","Relék, tekercs a VIN-ről: a tekercsfeszültség egyezzen a VIN-nel (az ajánlott 24V-hoz DC24, 12V-hoz DC12, 5V-hoz DC5)"
+LD1,1,LED red (Kingbright KP-1608SURCK),0603,no,Status LED (GPIO3),Állapot LED (GPIO3)
+P1,1,Terminal block 2-pin,5.08 mm (KF142R),no,VIN input,VIN bemenet
+"P2, P3",2,Terminal block 5-pin,5.08 mm (KF142R),yes,"Outputs: P3 OUT1-4 + COM, P2 OUT5-8 + COM","Kimenetek: P3 OUT1-4 + COM, P2 OUT5-8 + COM"
+R1,1,10 kΩ 1%,0805,no,EN pull-up,EN felhúzó
+R2,1,2 kΩ 1%,0805,no,LED series resistor,LED soros ellenállás
+R3,1,10 kΩ 1%,0805,no,BOOT (IO0) pull-up,BOOT (IO0) felhúzó
+R4,1,10 kΩ 1%,0805,no,74HC595 OE pull-up: all relays off at power-up,74HC595 OE felhúzó: bekapcsoláskor minden relé ki
+U1,1,MP1584 module,Module,no,3.3 V supply. On an adjustable module replace the trimmer with 47 k ∥ 56 k. Set and check the output voltage before fitting! Not fitted on chained modules,3.3V táp. Állítható modulnál a trimmer helyére 47k ∥ 56k kell. A kimeneti feszültséget beültetés előtt be kell állítani és ellenőrizni! Láncolt modulokon nincs beültetve
+U2,1,ESP32-S3-WROOM-1U-N4,Module,no,External antenna (U.FL); the PCB antenna version (-1-N4) also fits,"Külső antenna (U.FL), a nyák-antennás változat (-1-N4) is befér"
+U4,1,ULN2803ADW,SOIC-18 wide,yes,"Relay driver; COM (pin 10) to VIN, the built-in diodes are the freewheeling diodes","Relémeghajtó; COM (10-es láb) a VIN-re, a beépített diódák a szabadonfutók"
+U5,1,SN74HC595D,SOIC-16,yes,Shift register; QH' continues to the next module,Léptetőregiszter; a QH' megy tovább a következő modulra

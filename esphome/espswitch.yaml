@@ -1,0 +1,240 @@
+# espswitch: ESP32-S3-WROOM-1U N4 -> SN74HC595 -> ULN2803 -> 8 rele modulonkent.
+# Ez a pelda 2 felfuzott modult hasznal = 16 csatorna. Az "M1" a sajat ESP-s
+# modul, az "M2" a szalagkabelen (J5 -> J4) utana kotott modul.
+# Mas modulszamnal az sr_count-ot es az output/light listat kell igazitani.
+
+substitutions:
+  device: espswitch
+  name: espSwitch
+
+esphome:
+  name: $device
+  friendly_name: $name
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 4MB
+  variant: esp32s3
+  framework:
+    type: esp-idf
+
+logger:
+  level: WARN
+  # J3 UART csatlakozo (RXD0/TXD0), nem a nativ USB
+  hardware_uart: UART0
+
+api:
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s
+  ap:
+    ssid: "${device}-ap"
+    password: !secret ap_password
+
+captive_portal:
+
+status_led:
+  pin:
+    number: GPIO3   # LD1
+    inverted: false
+
+sn74hc595:
+  - id: sr
+    data_pin: GPIO9    # SER
+    oe_pin: GPIO10     # OE (R4 felhuzza: indulaskor minden rele ki)
+    latch_pin: GPIO11  # RCLK
+    clock_pin: GPIO12  # SCLK
+    sr_count: 2
+
+output:
+  # A relek forditott sorrendben: QA=OUT8 ... QH=OUT1
+  - platform: gpio
+    id: out1
+    pin:
+      sn74hc595: sr
+      number: 7   # M1 OUT1 = QH
+  - platform: gpio
+    id: out2
+    pin:
+      sn74hc595: sr
+      number: 6   # M1 OUT2 = QG
+  - platform: gpio
+    id: out3
+    pin:
+      sn74hc595: sr
+      number: 5   # M1 OUT3 = QF
+  - platform: gpio
+    id: out4
+    pin:
+      sn74hc595: sr
+      number: 4   # M1 OUT4 = QE
+  - platform: gpio
+    id: out5
+    pin:
+      sn74hc595: sr
+      number: 3   # M1 OUT5 = QD
+  - platform: gpio
+    id: out6
+    pin:
+      sn74hc595: sr
+      number: 2   # M1 OUT6 = QC
+  - platform: gpio
+    id: out7
+    pin:
+      sn74hc595: sr
+      number: 1   # M1 OUT7 = QB
+  - platform: gpio
+    id: out8
+    pin:
+      sn74hc595: sr
+      number: 0   # M1 OUT8 = QA
+  - platform: gpio
+    id: out9
+    pin:
+      sn74hc595: sr
+      number: 15   # M2 OUT1 = QH
+  - platform: gpio
+    id: out10
+    pin:
+      sn74hc595: sr
+      number: 14   # M2 OUT2 = QG
+  - platform: gpio
+    id: out11
+    pin:
+      sn74hc595: sr
+      number: 13   # M2 OUT3 = QF
+  - platform: gpio
+    id: out12
+    pin:
+      sn74hc595: sr
+      number: 12   # M2 OUT4 = QE
+  - platform: gpio
+    id: out13
+    pin:
+      sn74hc595: sr
+      number: 11   # M2 OUT5 = QD
+  - platform: gpio
+    id: out14
+    pin:
+      sn74hc595: sr
+      number: 10   # M2 OUT6 = QC
+  - platform: gpio
+    id: out15
+    pin:
+      sn74hc595: sr
+      number: 9   # M2 OUT7 = QB
+  - platform: gpio
+    id: out16
+    pin:
+      sn74hc595: sr
+      number: 8   # M2 OUT8 = QA
+
+light:
+  - platform: binary
+    id: light1
+    name: "M1 OUT1"
+    output: out1
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light2
+    name: "M1 OUT2"
+    output: out2
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light3
+    name: "M1 OUT3"
+    output: out3
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light4
+    name: "M1 OUT4"
+    output: out4
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light5
+    name: "M1 OUT5"
+    output: out5
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light6
+    name: "M1 OUT6"
+    output: out6
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light7
+    name: "M1 OUT7"
+    output: out7
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light8
+    name: "M1 OUT8"
+    output: out8
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light9
+    name: "M2 OUT1"
+    output: out9
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light10
+    name: "M2 OUT2"
+    output: out10
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light11
+    name: "M2 OUT3"
+    output: out11
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light12
+    name: "M2 OUT4"
+    output: out12
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light13
+    name: "M2 OUT5"
+    output: out13
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light14
+    name: "M2 OUT6"
+    output: out14
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light15
+    name: "M2 OUT7"
+    output: out15
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: binary
+    id: light16
+    name: "M2 OUT8"
+    output: out16
+    restore_mode: RESTORE_DEFAULT_OFF
+
+switch:
+  - platform: restart
+    name: "Restart"
+
+sensor:
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Uptime"
+    unit_of_measurement: h
+    accuracy_decimals: 0
+    filters:
+      - lambda: return int((x + 1800.0) / 3600.0);
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "IP"
+    mac_address:
+      name: "MAC"
